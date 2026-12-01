@@ -26,6 +26,8 @@ Long description of module's purpose
         'security/autoescuela_security.xml',
         'security/ir.model.access.csv',
         'views/autoescuela_autoescuela_view.xml',
+        'views/autoescuela_profesor_view.xml',
+        'views/autoescuela_alumno_view.xml',
         'views/autoescuela_menus.xml',
     ],
     # only loaded in demonstration mode
