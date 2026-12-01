@@ -22,7 +22,12 @@ Long description of module's purpose
     'depends': ['base'],
 
     # always loaded
-    'data': [],
+    'data': [
+        'security/autoescuela_security.xml',
+        'security/ir.model.access.csv',
+        'views/autoescuela_autoescuela_view.xml',
+        'views/autoescuela_menus.xml',
+    ],
     # only loaded in demonstration mode
     'demo': [
         'demo/demo.xml',

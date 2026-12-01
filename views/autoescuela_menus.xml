@@ -1,0 +1,9 @@
+<odoo>
+    <data>
+        <menuitem name="Autoescuela" id="autoescuela.menu_root"/>
+
+        <menuitem name="Autoescuelas" id="autoescuela.menu_autoescuelas"
+                  parent="autoescuela.menu_root"
+                  action="action_autoescuela_autoescuela" sequence="1"/>
+    </data>
+</odoo>
