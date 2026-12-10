@@ -78,3 +78,18 @@ A2 = Motocicletas (potencia máxima 35 kW), \
 A = Motocicletas y triciclos de motor, \
 B = Automóviles (MMA hasta 3.500 kg)")
     aprobado = fields.Boolean(string='Aprobado')
+
+    # se incluye la funcionalidad para generar la secuencia para el código de examen
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get('name', _('Autogenerado')) == _('Autogenerado'):
+                vals['name'] = (self.env['ir.sequence'].
+                                next_by_code('autoescuela.examen'))
+        return super().create(vals_list)
+
+    # texto personalizado que se muestra en el calendario
+    @api.depends('name', 'carnet')
+    def _compute_display_name(self):
+        for record in self:
+            record.display_name = f"Código Examen: {record.name} - Carnet: {record.carnet}"

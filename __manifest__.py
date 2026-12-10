@@ -25,9 +25,11 @@ Long description of module's purpose
     'data': [
         'security/autoescuela_security.xml',
         'security/ir.model.access.csv',
+        'data/autoescuela_sequence.xml',
         'views/autoescuela_autoescuela_view.xml',
         'views/autoescuela_profesor_view.xml',
         'views/autoescuela_alumno_view.xml',
+        'views/autoescuela_examen_view.xml',
         'views/autoescuela_menus.xml',
     ],
     # only loaded in demonstration mode

@@ -13,5 +13,9 @@
         <menuitem name="Alumnos" id="autoescuela.menu_alumnos"
                   parent="autoescuela.menu_root"
                   action="action_autoescuela_alumno" sequence="3"/>
+
+        <menuitem name="Exámenes por Alumno" id="autoescuela.menu_examenes"
+                  parent="autoescuela.menu_root"
+                  action="action_autoescuela_examen" sequence="4"/>
     </data>
 </odoo>
