@@ -9,7 +9,7 @@ Aplicación para gestionar autoescuelas: sus profesores, alumnos
 y los exámenes de conducir realizados o pendientes de realizar.
     """,
 
-    'author': "Nombre1 Apellido1, Nombre2 Apellido2, Nombre3 Apellido3",
+    'author': "Darius Antonio Puiu",
     'website': "https://github.com/DarkusDev/autoescula",
     'category': 'Productivity',
     'version': '0.1',
