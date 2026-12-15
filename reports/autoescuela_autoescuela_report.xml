@@ -3,7 +3,7 @@
     <record id="action_report_autoescuela_autoescuela" model="ir.actions.report">
         <field name="name">Informe de autoescuela</field>
         <field name="model">autoescuela.autoescuela</field>
-        <field name="report_type">qweb-html</field>
+        <field name="report_type">qweb-pdf</field>
         <field name="report_name">autoescuela.report_autoescuela</field>
         <field name="report_file">autoescuela.report_autoescuela</field>
         <field name="binding_model_id" ref="model_autoescuela_autoescuela"/>
