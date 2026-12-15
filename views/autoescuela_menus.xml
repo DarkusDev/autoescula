@@ -1,6 +1,7 @@
 <odoo>
     <data>
-        <menuitem name="Autoescuela" id="autoescuela.menu_root"/>
+        <menuitem name="Autoescuela" id="autoescuela.menu_root"
+          web_icon="autoescuela,static/description/icon.png"/>
 
         <menuitem name="Autoescuelas" id="autoescuela.menu_autoescuelas"
                   parent="autoescuela.menu_root"
