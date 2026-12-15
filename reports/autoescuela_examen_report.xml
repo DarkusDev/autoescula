@@ -1,0 +1,53 @@
+<odoo>
+    <!-- Acción del informe: primero report_type = qweb-html y después qweb-pdf -->
+    <record id="action_report_autoescuela_examen" model="ir.actions.report">
+        <field name="name">Informe de los exámenes por alumno</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">autoescuela.report_examen</field>
+        <field name="report_file">autoescuela.report_examen</field>
+        <field name="binding_model_id" ref="model_autoescuela_examen"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Plantilla del informe -->
+    <template id="report_examen">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2><span t-field="o.name"/></h2>
+                        <p>Fecha: <span t-field="o.fecha"/></p>
+                        <p>Precio: <span t-field="o.precio"/></p>
+                        <p>Moneda: <span t-field="o.moneda_id"/></p>
+                        <p>Clases: <span t-field="o.clases"/></p>
+                        <p>Aprobado: <t t-if="o.aprobado">Si</t><t t-else="">No</t></p>
+                        <p>Alumno: <span t-field="o.alumno_id.name"/></p>
+                        <hr style="border-top: 5px solid #999;"/>
+                        <p><strong>Autoescuelas</strong></p>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Domicilio</th>
+                                    <th>Localidad</th>
+                                    <th>Provincia</th>
+                                    <th>Contacto</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.autoescuela_ids" t-as="a">
+                                    <td><span t-field="a.name"/></td>
+                                    <td><span t-field="a.domicilio"/></td>
+                                    <td><span t-field="a.localidad"/></td>
+                                    <td><span t-field="a.provincia"/></td>
+                                    <td><span t-field="a.contacto"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

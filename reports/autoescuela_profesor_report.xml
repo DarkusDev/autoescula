@@ -1,0 +1,55 @@
+<odoo>
+    <!-- Acción del informe: primero report_type = qweb-html y después qweb-pdf -->
+    <record id="action_report_autoescuela_profesor" model="ir.actions.report">
+        <field name="name">Informe de profesor</field>
+        <field name="model">autoescuela.profesor</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">autoescuela.report_profesor</field>
+        <field name="report_file">autoescuela.report_profesor</field>
+        <field name="binding_model_id" ref="model_autoescuela_profesor"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Plantilla del informe -->
+    <template id="report_profesor">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2><span t-field="o.name"/></h2>
+                        <p>DNI: <span t-field="o.dni"/></p>
+                        <p>Coche: <span t-field="o.coche"/></p>
+                        <p>Matrícula: <span t-field="o.matricula"/></p>
+                        <p>Autoescuela: <span t-field="o.autoescuela_id"/></p>
+                        <p>Incorporación: <span t-field="o.incorporacion"/></p>
+                        <p>Antigüedad: <span t-field="o.antiguedad"/></p>
+                        <hr style="border-top: 5px solid #999;"/>
+                        <p><strong>Alumnos matriculados</strong></p>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>DNI</th>
+                                    <th>Autoescuela</th>
+                                    <th>Profesor</th>
+                                    <th>Domicilio</th>
+                                    <th>Matricula</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.alumno_ids" t-as="a">
+                                    <td><span t-field="a.name"/></td>
+                                    <td><span t-field="a.dni"/></td>
+                                    <td><span t-field="a.autoescuela_id"/></td>
+                                    <td><span t-field="a.profesor_id"/></td>
+                                    <td><span t-field="a.domicilio"/></td>
+                                    <td><span t-field="a.matricula"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

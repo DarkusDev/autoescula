@@ -2,7 +2,7 @@
 {
     'name': "autoescuela",
 
-    'summary': "Short (1 phrase/line) summary of the module's purpose",
+    'summary': "Autoescuela practica clase Darius",
 
     'description': """
 Long description of module's purpose
@@ -31,6 +31,10 @@ Long description of module's purpose
         'views/autoescuela_alumno_view.xml',
         'views/autoescuela_examen_view.xml',
         'views/autoescuela_menus.xml',
+        'reports/autoescuela_alumno_report.xml',
+        'reports/autoescuela_autoescuela_report.xml',
+        'reports/autoescuela_examen_report.xml',
+        'reports/autoescuela_profesor_report.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
