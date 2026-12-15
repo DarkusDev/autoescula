@@ -1,20 +1,17 @@
 # -*- coding: utf-8 -*-
 {
-    'name': "autoescuela",
+      'name': "Autoescuela",
 
-    'summary': "Autoescuela practica clase Darius",
+    'summary': "Gestión de autoescuelas, profesores, alumnos y exámenes",
 
     'description': """
-Long description of module's purpose
+Aplicación para gestionar autoescuelas: sus profesores, alumnos
+y los exámenes de conducir realizados o pendientes de realizar.
     """,
 
-    'author': "My Company",
-    'website': "https://www.yourcompany.com",
-
-    # Categories can be used to filter modules in modules listing
-    # Check https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/data/ir_module_category_data.xml
-    # for the full list
-    'category': 'Uncategorized',
+    'author': "Nombre1 Apellido1, Nombre2 Apellido2, Nombre3 Apellido3",
+    'website': "https://github.com/DarkusDev/autoescula",
+    'category': 'Productivity',
     'version': '0.1',
     'license': 'LGPL-3',
 
