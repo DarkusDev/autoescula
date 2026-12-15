@@ -35,6 +35,11 @@ class profesor(models.Model):
                                 help='Años que lleva el profesor en la autoescuela')
     alumno_ids = fields.One2many('autoescuela.alumno', 'profesor_id', string='Alumnos del profesor')
 
+    # Restricción SQL: no puede haber dos profesores con el mismo DNI
+    _sql_constraints = [
+        ('dni_profesor_unique', 'UNIQUE(dni)', 'Ya existe un profesor con ese DNI.'),
+    ]
+
     @api.depends('incorporacion')
     def _get_antiguedad(self):
         hoy = date.today()
@@ -56,6 +61,11 @@ class alumno(models.Model):
     examen_ids = fields.One2many('autoescuela.examen', 'alumno_id', string='Exámenes')
     domicilio = fields.Char(string='Contacto')
     matricula = fields.Char(string='Número de matrícula')
+    
+    # Restricción SQL: no puede haber dos alumnos con el mismo número de matrícula
+    _sql_constraints = [
+        ('matricula_alumno_unique', 'UNIQUE(matricula)', 'Ya existe un alumno con ese número de matrícula.'),
+    ]
 
 
 class examen(models.Model):
